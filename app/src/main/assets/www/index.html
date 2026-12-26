@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>PASS FIRE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="splash" class="screen show">
+  <div class="title">PASS FIRE</div><div class="raja">राजा</div><div class="badges"></div><small>v1.03</small>
+</section>
+<section id="login" class="screen">
+  <div class="raja small">राजा</div>
+  <form id="loginForm" class="card" novalidate>
+    <h2>लॉगिन</h2>
+    <input id="email" type="text" inputmode="email" placeholder="ईमेल (कोई भी)" autocomplete="off">
+    <input id="pass" type="password" placeholder="पासवर्ड (कोई भी)" autocomplete="off">
+    <button>लॉगिन</button><small>पासवर्ड कहीं सेव या भेजा नहीं जाता। निकनेम, UID, डायमंड/टोकन और रैंक गेम एडमिन को एक सार्वजनिक सर्वर से भेजे जाते हैं।</small>
+  </form>
+</section>
+<section id="nameScreen" class="screen">
+  <div class="raja small">राजा</div>
+  <form id="nameForm" class="card"><h2>अपना नाम लिखें</h2><input id="nick" maxlength="14" placeholder="निकनेम" required><button>गेम खोलें</button></form>
+</section>
+<section id="banned" class="screen"><div class="card"><h2>⛔ ID बैन है</h2><p id="banText"></p></div></section>
+
+<section id="lobby" class="screen">
+  <canvas id="lobby3d"></canvas>
+  <button id="me" class="chip"></button>
+  <div class="raja head">राजा</div>
+  <div id="topRight"><div id="money" class="chip"></div><button data-panel="settings" class="chip">⚙️</button></div>
+  <nav id="menu">
+    <button data-panel="shop">🛒<span>शॉप</span></button><button data-panel="wallet">👜<span>वॉलेट</span></button>
+    <button data-panel="tasks">📋<span>टास्क</span></button>
+    <button data-panel="luck">🎡<span>Luck</span></button><button data-panel="topup">💎<span>टॉप-अप</span></button>
+    <button data-panel="prime">👑<span>Prime</span></button><button data-panel="chars">🤖<span>स्किल</span></button>
+    <button data-panel="emotes">😂<span>इमोट</span></button><button data-panel="friends">👥<span>दोस्त</span></button>
+    <button data-panel="board">🏆<span>रैंक</span></button>
+    <button id="gift"><img src="img/gift.png" alt=""><span>तोहफ़ा</span></button>
+  </nav>
+  <div id="slots"></div>
+  <div id="partyBar"><button data-panel="party" id="inviteBtn">➕ दोस्त बुलाएँ</button><button id="lobbyMic">🎙️</button></div>
+  <div id="modeCard"><select id="squad"><option value="4">BR: स्क्वाड (4)</option><option value="2">BR: डुओ (2)</option><option value="1">BR: सोलो</option></select></div>
+  <button id="playNow">PLAY NOW</button>
+</section>
+<section id="modes" class="screen">
+  <button id="modesBack">← वापस</button>
+  <h2>मोड चुनें</h2>
+  <div class="cards">
+    <button class="mapcard br" data-play="br"><b>🪂 BR</b><span>द्वीप · ज़ोन · गाड़ियाँ</span></button>
+    <button class="mapcard cs" data-play="cs"><b>🏭 CS</b><span>फैक्ट्री · 4v4 · 4 राउंड</span></button>
+    <button class="mapcard duel" data-play="duel"><b>⚔️ 1v1</b><span>छोटा रूम · 4 राउंड</span></button>
+    <button class="mapcard cs" data-play="clock"><b>🕰️ क्लॉक टावर</b><span>4v4 · 4 राउंड</span></button>
+    <button class="mapcard room" data-panel="room"><b>🏠 कस्टम</b><span>टीम और नक्शा चुनें</span></button>
+  </div>
+</section>
+
+<div id="panel"><div class="sheet"><button id="panelClose">✕</button><h2 id="panelTitle"></h2><div id="panelBody"></div></div></div>
+
+<section id="match" class="screen">
+  <canvas id="gl"></canvas>
+  <div id="lookArea"></div>
+  <div id="cross">+</div>
+  <canvas id="map" width="120" height="120"></canvas>
+  <div id="info"></div><div id="msg"></div><div id="bigEmote"></div><div id="count"></div>
+  <div id="bars"><div id="hpBar"><i></i><span></span></div><div id="ammo"></div></div>
+  <div id="squad"></div><div id="zoneInfo"></div>
+  <div id="hud">
+    <div class="hb" id="joy"><i></i></div>
+    <button class="hb" id="fire">🔥</button><button class="hb" id="scope">🔭<small>स्कोप</small></button><button class="hb" id="jump">कूद</button>
+    <button class="hb" id="crouch">बैठ</button><button class="hb" id="prone">लेट</button><button class="hb" id="reload">🔄<small>रीलोड</small></button>
+    <button class="hb" id="swap">🔫<small>बदलें</small></button><button class="hb" id="heal">💊<small>हील</small></button><button class="hb" id="skill">🎧<small>स्किल</small></button>
+    <button class="hb" id="car">🚗<small>गाड़ी</small></button><button class="hb" id="mic">🔇</button><button class="hb" id="emote">😀<small>इमोट</small></button>
+  </div>
+  <div id="emoteBar"></div>
+  <button id="quit">✕</button>
+  <div id="hudTools"><b>बटन खींचें</b> <label>साइज़ <input id="hudSize" type="range" min="0.6" max="1.8" step="0.05"></label>
+    <button id="hudSave">सेव</button><button id="hudReset">रीसेट</button><button id="hudExit">बंद</button></div>
+  <div id="result" class="card"></div>
+</section>
+
+<div id="news"><div><img id="newsImg" alt=""><button id="newsClose">✕ कैंसिल</button></div></div>
+<div id="ad"><div id="adTop"><span id="adTimer"></span><button id="adClose">✕ बंद करें</button></div><div id="adSlot"></div></div>
+
+<script src="js/store.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/clockmap.js"></script>
+<script src="js/world.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ads.js"></script>
+<script src="js/net.js"></script>
+<script src="js/glb.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
